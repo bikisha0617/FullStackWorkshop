@@ -1,0 +1,19 @@
+header{
+	background-color: #B7D894;
+}
+#mainNav{
+	display: flex;
+	align-items: center;
+	gap: 12rem;
+	margin-left: 2rem;
+}
+#navLinks{
+	display: flex;
+	justify-content: center;
+	gap: 3rem;
+	list-style: none;
+}
+body{
+	background-color: #E0F8C7;
+	margin: 0;
+}

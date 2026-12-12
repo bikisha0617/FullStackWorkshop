@@ -24,7 +24,6 @@
 		<?php
 		require_once 'functions.php';
 
-
 		$courses = [
 			[
 		    "title" => "Introductory Programming And Problem Solving",
@@ -84,37 +83,72 @@
 		    ]
 		  ];
 
+		$Level4Courses = getCoursesByLevel($courses,"Level 4");
 		$Level5Courses = getCoursesByLevel($courses,"Level 5");
 
 		$courseSummaries = getCourseSummaries($Level5Courses);
 
-		$totalWeeks = getTotalWeeks($courses);
+		$totalWeeks = getTotalWeeks($Level5Courses);
 		?>
 
-		<h2>Level 5 Courses</h2>
-		<?php foreach ($Level5Courses as $course): ?>
-		  <article class="course">
-		    <h3><?= $course["title"] ?></h3>
-		    <p><?= $course["description"] ?></p>
-		    <h5><?= $course["level"] ?></h5>
-		    <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
-		    <figcaption><?=$course["figcap"]?></figcaption>
-		  </article>
-		<?php endforeach; ?>
+		<div class="pageLayout">
+			<div class="courseContent">
 
-		<section id="courseSummary">
-			<h2>Course Summary</h2>
-			<ul>
-			    <?php foreach ($courseSummaries as $summary): ?>
-			        <li><?= $summary ?></li>
-			    <?php endforeach; ?>
-			</ul>
+				<section class="courseSection">
+					<h2>Level 4 Courses</h2>
+					<div class="courseGrid">
+						<?php foreach ($Level4Courses as $course): ?>
+							<article class="course">
+								<h3><?= $course["title"] ?></h3>
+					    		<p><?= $course["description"] ?></p>
+					    		<img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+					    		<figcaption><?=$course["figcap"]?></figcaption>
+							</article>
+						<?php endforeach; ?>
+					</div> 
+				</section>
 
-			<p>Total study time: <?= formatDuration($totalWeeks) ?></p>
-		</section>
+				<section class="courseSection">
+					<h2>Level 5 Courses</h2>
+					<div class="courseGrid">
+						<?php foreach ($Level5Courses as $course): ?>
+							<article class="course">
+								<h3><?= $course["title"] ?></h3>
+					    		<p><?= $course["description"] ?></p>
+					    		<img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+					    		<figcaption><?=$course["figcap"]?></figcaption>
+							</article>
+						<?php endforeach; ?>
+					</div> 
+				</section>
+			</div>
+
+			<aside id="courseSummary">
+				<h2>Course Summary</h2>
+				<ul>
+				    <?php foreach ($courseSummaries as $summary): ?>
+				        <li><?= $summary ?></li>
+				    <?php endforeach; ?>
+				</ul>
+
+				<p>Total study time: <?= formatDuration($totalWeeks) ?></p>
+			</aside>
+	    </div>
+	    
+		<section id="selectedCourses">
+	        <h2>Selected Course</h2>
+            <?php foreach ($Level5Courses as $course): ?>
+                <article class="selectedCourse">
+                    <h3><?= $course["title"] ?></h3>
+                    <p><?= $course["description"] ?></p>
+                    <p><strong>Duration:</strong> <?= $course["length"] ?></p>
+                </article>
+            <?php endforeach; ?>
+	    </section>
+		
 
 
-		<!-- <section id="SectionAI">
+<!-- 		<section id="SectionAI">
 			<article>
 				<h3>Concepts and Technologies of AI</h3>
 				<p>
@@ -151,25 +185,29 @@
 				<img src="assets/fullstack.jpg" alt="Full Stack Picture">
 				<figcaption> Fig.3: Full Stack Development </figcaption>
 			</figure>
-		</section> -->
-	</main>
+		</section>
+	</main> -->
 
-	<aside>
-		<figure>
-			<video width="800" controls>
-				<source src="assets/study.mp4" type="video/mp4">
-				<source src="assets/study.ogg" type="video/ogg">
-				Video Not Supported.
-			</video>
-		</figure>
-		<figure>
-			<audio controls>
-				<source src="assets/studyAudio.mp3" type="audio/mpeg">
-				<source src="assets/studyAudio.ogg" type="audio/ogg">
-				Audio Not Supported.
-			</audio>
-		</figure>
-	</aside>
+		<section id="mediaSection">
+			<h2> Set the mood! </h2>
+			<div class="mediaContainer">
+				<figure>
+					<video controls>
+						<source src="assets/study.mp4" type="video/mp4">
+						<source src="assets/study.ogg" type="video/ogg">
+						Video Not Supported.
+					</video>
+				</figure>
+				<figure>
+					<audio controls>
+						<source src="assets/studyAudio.mp3" type="audio/mpeg">
+						<source src="assets/studyAudio.ogg" type="audio/ogg">
+						Audio Not Supported.
+					</audio>
+				</figure>
+			</div>
+		</section>
+	</main>
 
 	<footer>
 		<p>&copy; 2026 Study Companion. All Rights Reserved.</p>

@@ -1,161 +1,203 @@
-*{
-	box-sizing: border-box;
+* {
+    box-sizing: border-box;
+}
+html, body {
+    min-height: 100%;
+}
+body {
+    background-color: #E0F8C7;
+    margin: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+header {
+    background-color: #B7D894;
+    padding: 1rem 2rem;
+}
+h1 {
+    color: #455230;
+    margin: 0;
+    font-size: 28px;
 }
 
-header{
-	background-color: #B7D894;
-	padding: 1rem 2rem;
+#mainNav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+#navLinks {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+#navLinks a {
+    color: #455230;
+    text-decoration: none;
+}
+#navLinks a:hover {
+    font-weight: bold;
+    text-decoration: underline;
 }
 
-body{
-	background-color: #E0F8C7;
-	margin: 0;
-	overflow-x: hidden;
-}
-
-h1{
-	color:#455230;
-	margin: 0;
-	font-size: 28px;
-}
-
-#mainNav{
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: 1rem;
-}
-#navLinks{
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 2rem;
-	list-style: none;
-	margin: 0;
-	padding: 0;
-}
-#navLinks a{
-	color:#455230;
-	text-decoration: none;
-}
-#navLinks a:hover{
-	font-weight: bold;
-	text-decoration: underline;
-}
-
-main{
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0,1fr));
-	gap: 1.5rem;
-	padding: 2rem;
-	width: 100%;
-}
-
-main section{
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	min-width: 0;
-	padding: 1rem;
-}
-
-main section article{
-	width: 100%;
-}
-
-main section figure{
-	width: 100%;
-	margin: 1rem 0;
-	text-align: center;
-}
-
-main h2 {
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem;
     width: 100%;
-    grid-column: 1 / -1;
+    flex: 1;
+}
+h2 {
+    color: #455230;
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+h3 {
+    color: #455230;
+    font-size: 20px;
+    text-align: center;
 }
 
-h3{
-	color: #455230;
-	font-size: 20px;
-	text-align: center;
+p {
+    color: #637545;
+    font-size: 16px;
+    text-align: justify;
+    line-height: 1.6;
 }
 
-p{
-	color:#637545;
-	font-size: 16px;
-	text-align: justify;
+.pageLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);
+    align-items: start;
+    gap: 2rem;
+    width: 100%;
 }
-
-img{
-	display: block;
-	width: 100%;
-	object-fit: cover;
-	height: 16rem;
-	border-radius: 16px;
+.courseContent {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-width: 0;
 }
-
-figcaption{
-	color: #9BA685;
-	font-size: 12px;
-	margin-top:0.5rem;
+.courseSection {
+    width: 100%;
 }
-
-aside{
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 1rem;
-	padding: 1rem;
+.courseGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
 }
-aside figure{
-	margin: 0;
-	max-width: 100%;
+.course {
+    background-color: #F2F9E9;
+    padding: 1.25rem;
+    border-radius: 16px;
+    min-width: 0;
 }
-
+.course img {
+    display: block;
+    width: 100%;
+    height: 16rem;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-top: 1rem;
+}
+figcaption {
+    color: #9BA685;
+    font-size: 12px;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+#selectedCourses {
+    width: 100%;
+    background-color: #D1E8B7;
+    padding: 1.5rem;
+    border-radius: 16px;
+}
+.selectedCourse {
+    background-color: #F2F9E9;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+.selectedCourse:last-child {
+    margin-bottom: 0;
+}
 #courseSummary {
     display: block;
     width: 100%;
+    background-color: #F2F9E9;
+    padding: 1.5rem;
+    border-radius: 16px;
 }
-
 #courseSummary ul {
+    line-height: 2;
+    color: #637545;
+    padding-left: 1.5rem;
     margin-bottom: 20px;
+    overflow-wrap: anywhere;
 }
-
 #courseSummary p {
     margin-top: 10px;
+    font-weight: bold;
 }
 
-video{
-	display: block;
-	border-radius: 10px;
-	width: 100%;
-	max-width: 800px;
-	height: auto;
+#mediaSection {
+    width: 100%;
 }
-audio{
-	display: block;
-	max-width: 100%;
+.mediaContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+.mediaContainer figure {
+    margin: 0;
+    max-width: 100%;
+}
+video {
+    display: block;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+}
+audio {
+    display: block;
+    max-width: 100%;
 }
 
-footer{
-	background-color: #B7D894;
-	color:#455230;
-	padding: 0.5rem;
-	font-size: 16px;
+footer {
+    background-color: #B7D894;
+    color: #455230;
+    padding: 0.5rem;
+    font-size: 16px;
+    width: 100%;
+    margin-top: auto;
 }
-
-footer p{
-	margin: 0.5rem;
-	text-align: center;
+footer p {
+    margin: 0.5rem;
+    text-align: center;
 }
 
 @media (max-width: 1024px) {
     main {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         padding: 1.5rem;
+    }
+    .pageLayout {
+        grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+    }
+    .courseGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     #mainNav {
         justify-content: center;
@@ -164,7 +206,6 @@ footer p{
         gap: 1.5rem;
     }
 }
-
 @media (max-width: 767px) {
     header {
         padding: 1.5rem 1rem;
@@ -178,12 +219,17 @@ footer p{
         gap: 1rem;
     }
     main {
-        grid-template-columns: minmax(0, 1fr);
         padding: 1rem;
-        gap: 1rem;
+        gap: 1.5rem;
     }
-    main section {
-        padding: 0.75rem;
+    .pageLayout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .courseGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .course {
+        padding: 1rem;
     }
     h3 {
         font-size: 18px;
@@ -191,14 +237,19 @@ footer p{
     p {
         font-size: 14px;
     }
-    img {
+    .course img {
         height: 14rem;
     }
-    aside {
-        flex-direction: column;
+    #selectedCourses {
         padding: 1rem;
     }
-    aside figure {
+    #courseSummary {
+        width: 100%;
+    }
+    .mediaContainer {
+        flex-direction: column;
+    }
+    .mediaContainer figure {
         width: 100%;
     }
     footer {

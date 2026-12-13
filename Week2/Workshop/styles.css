@@ -133,6 +133,39 @@ figcaption {
     margin-bottom: 0;
 }
 
+
+#resources {
+    width: 100%;
+    background-color: #D1E8B7;
+    padding: 1.5rem;
+    border-radius: 16px;
+}
+.resourceGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+.resource {
+    background-color: #F2F9E9;
+    padding: 1.25rem;
+    border-radius: 12px;
+    min-width: 0;
+}
+.resource h3 {
+    margin-top: 0;
+}
+.resource a {
+    display: inline-block;
+    color: #455230;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 0.5rem;
+}
+.resource a:hover {
+    text-decoration: underline;
+}
+
+
 #courseSummary {
     display: block;
     width: 100%;
@@ -207,6 +240,9 @@ footer p {
     #navLinks {
         gap: 1.5rem;
     }
+    .resourceGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 @media (max-width: 767px) {
     header {
@@ -243,6 +279,17 @@ footer p {
         height: 14rem;
     }
     #selectedCourses {
+        padding: 1rem;
+    }
+    #resources {
+        padding: 1rem;
+    }
+
+    .resourceGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .resource {
         padding: 1rem;
     }
     #courseSummary {

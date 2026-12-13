@@ -15,7 +15,7 @@
 				<li><a href="">Browse Courses</a></li>
 				<li><a href="">Bookmarks</a></li>
 				<li><a href="">Calender</a></li>
-				<li><a href="">Resources</a></li>
+				<li><a href="#resources">Resources</a></li>
 			</ul>
 		</nav>
 	</header>
@@ -83,6 +83,79 @@
 		    ]
 		  ];
 
+
+		$resources = [
+		    [
+		        "course" => "Introductory Programming And Problem Solving",
+		        "title" => "Python Programming Basics",
+		        "type" => "Website",
+		        "url" => "https://www.w3schools.com/python/",
+		        "description" => "Learn basic Python programming concepts."
+		    ],
+		    [
+		        "course" => "Introductory Programming And Problem Solving",
+		        "title" => "Python Tutorial",
+		        "type" => "Documentation",
+		        "url" => "https://docs.python.org/3/tutorial/",
+		        "description" => "Learn Python programming through the official tutorial."
+		    ],
+		    [
+		        "course" => "Internet Software Architecture",
+		        "title" => "HTML and CSS Tutorial",
+		        "type" => "Website",
+		        "url" => "https://www.w3schools.com/",
+		        "description" => "Learn the basics of web development."
+		    ],
+		    [
+		        "course" => "Internet Software Architecture",
+		        "title" => "JavaScript Guide",
+		        "type" => "Documentation",
+		        "url" => "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+		        "description" => "Learn JavaScript programming concepts."
+		    ],
+		    [
+		        "course" => "Concepts and Technologies of AI",
+		        "title" => "Introduction to Artificial Intelligence",
+		        "type" => "Website",
+		        "url" => "https://www.ibm.com/think/topics/artificial-intelligence",
+		        "description" => "Understand artificial intelligence and its applications."
+		    ],
+		    [
+		        "course" => "Concepts and Technologies of AI",
+		        "title" => "Machine Learning Basics",
+		        "type" => "Website",
+		        "url" => "https://www.ibm.com/think/topics/machine-learning",
+		        "description" => "Learn the fundamentals of machine learning."
+		    ],
+		    [
+		        "course" => "Object-Oriented Design and Programming",
+		        "title" => "Java Programming Tutorial",
+		        "type" => "Website",
+		        "url" => "https://docs.oracle.com/javase/tutorial/",
+		        "description" => "Learn object-oriented programming using Java."
+		    ],
+		    [
+		        "course" => "Object-Oriented Design and Programming",
+		        "title" => "Java Classes and Objects",
+		        "type" => "Documentation",
+		        "url" => "https://docs.oracle.com/javase/tutorial/java/javaOO/",
+		        "description" => "Understand classes, objects and object-oriented concepts."
+		    ],
+		    [
+		        "course" => "Full Stack Development",
+		        "title" => "Full Stack Development Guide",
+		        "type" => "Website",
+		        "url" => "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+		        "description" => "Learn front-end and back-end web development."
+		    ],
+		    [
+		        "course" => "Full Stack Development",
+		        "title" => "SQL Tutorial",
+		        "type" => "Website",
+		        "url" => "https://www.w3schools.com/sql/",
+		        "description" => "Learn database management and SQL queries."
+		    ]
+		];
 		$Level4Courses = getCoursesByLevel($courses,"Level 4");
 		$Level5Courses = getCoursesByLevel($courses,"Level 5");
 
@@ -145,6 +218,21 @@
 					<p><strong>Duration:</strong> <?= $course["length"] ?></p>
 				</article>
 			<?php endforeach; ?>
+		</section>
+
+		<section id="resources">
+			<h2>Learning Resources</h2>
+			<div class="resourceGrid">
+				<?php foreach ($resources as $resource): ?>
+					<article class="resource">
+						<h3><?= $resource["title"] ?></h3>
+						<p> <strong>Course: </strong><?= $resource["course"] ?></p>
+						<p> <strong>Type: </strong><?= $resource["type"] ?></p>
+						<p><?= $resource["description"] ?></p>
+						<a href="<?= $resource["url"] ?>" target="_blank">View Resource</a>
+					</article>
+				<?php endforeach; ?>
+			</div>
 		</section>
 
 		<section id="mediaSection">

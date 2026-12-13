@@ -88,38 +88,39 @@
 
 		$courseSummaries = getCourseSummaries($Level5Courses);
 
+		$totalWeeks = getTotalWeeks($courses);
 		$totalWeeks = getTotalWeeks($Level5Courses);
 		?>
 
 		<div class="pageLayout">
 			<div class="courseContent">
-
 				<section class="courseSection">
 					<h2>Level 4 Courses</h2>
 					<div class="courseGrid">
 						<?php foreach ($Level4Courses as $course): ?>
-							<article class="course">
-								<h3><?= $course["title"] ?></h3>
-					    		<p><?= $course["description"] ?></p>
-					    		<img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
-					    		<figcaption><?=$course["figcap"]?></figcaption>
-							</article>
+						  <article class="course">
+						    <h3><?= $course["title"] ?></h3>
+						    <p><?= $course["description"] ?></p>
+						    <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+						    <figcaption><?=$course["figcap"]?></figcaption>
+						  </article>
 						<?php endforeach; ?>
-					</div> 
+					</div>
 				</section>
+
 
 				<section class="courseSection">
 					<h2>Level 5 Courses</h2>
 					<div class="courseGrid">
 						<?php foreach ($Level5Courses as $course): ?>
-							<article class="course">
-								<h3><?= $course["title"] ?></h3>
-					    		<p><?= $course["description"] ?></p>
-					    		<img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
-					    		<figcaption><?=$course["figcap"]?></figcaption>
-							</article>
+						  <article class="course">
+						    <h3><?= $course["title"] ?></h3>
+						    <p><?= $course["description"] ?></p>
+						    <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+						    <figcaption><?=$course["figcap"]?></figcaption>
+						  </article>
 						<?php endforeach; ?>
-					</div> 
+					</div>
 				</section>
 			</div>
 
@@ -133,60 +134,18 @@
 
 				<p>Total study time: <?= formatDuration($totalWeeks) ?></p>
 			</aside>
-	    </div>
-	    
+		</div>
+
 		<section id="selectedCourses">
-	        <h2>Selected Course</h2>
-            <?php foreach ($Level5Courses as $course): ?>
-                <article class="selectedCourse">
-                    <h3><?= $course["title"] ?></h3>
-                    <p><?= $course["description"] ?></p>
-                    <p><strong>Duration:</strong> <?= $course["length"] ?></p>
-                </article>
-            <?php endforeach; ?>
-	    </section>
-		
-
-
-<!-- 		<section id="SectionAI">
-			<article>
-				<h3>Concepts and Technologies of AI</h3>
-				<p>
-					Concepts and Technologies of AI introduces the fundamental principles, concepts, and technologies behind Artificial Intelligence. It explores how AI systems work, including machine learning, deep learning, natural language processing, robotics, and expert systems. The course also examines real-world applications of AI, its benefits, limitations, and ethical considerations, providing students with an understanding of how AI is transforming various industries and everyday life.
-				</p>
-			</article>
-			<figure>
-				<img src="assets/ai.jpg" alt="AI Picture">
-				<figcaption> Fig.1: Concepts and Technologies of AI </figcaption>
-			</figure>
+			<h2>Selected Courses</h2>
+			<?php foreach ($Level5Courses as $course): ?>
+				<article class="selectedCourse">
+					<h3><?= $course["title"] ?></h3>
+					<p><?= $course["description"] ?></p>
+					<p><strong>Duration:</strong> <?= $course["length"] ?></p>
+				</article>
+			<?php endforeach; ?>
 		</section>
-
-		<section id="SectionOODP">
-			<article>
-				<h3>Object-Oriented Design and Programming</h3>
-				<p>
-					Object-Oriented Design and Programming focuses on the principles and techniques of designing and developing software using the object-oriented programming paradigm. It covers key concepts such as classes, objects, inheritance, polymorphism, encapsulation, and abstraction. The course helps students develop problem-solving and programming skills while learning to create modular, reusable, maintainable, and efficient software applications.
-				</p>
-			</article>
-			<figure>
-				<img src="assets/oodp.jpg" alt="OODP Picture">
-				<figcaption> Fig.2: Object-Oriented Design and Programming </figcaption>
-			</figure>
-		</section>
-
-		<section id="SectionFSD">
-			<article>
-				<h3>Full Stack Development</h3>
-				<p>
-					Full Stack Development focuses on designing, developing, and maintaining complete web applications by covering both front-end and back-end technologies. It introduces essential concepts such as user interface design, client-side programming, server-side development, database management, API integration, and web application deployment. The course equips students with practical skills to build responsive, dynamic, and fully functional web applications.
-				</p>
-			</article>
-			<figure>
-				<img src="assets/fullstack.jpg" alt="Full Stack Picture">
-				<figcaption> Fig.3: Full Stack Development </figcaption>
-			</figure>
-		</section>
-	</main> -->
 
 		<section id="mediaSection">
 			<h2> Set the mood! </h2>

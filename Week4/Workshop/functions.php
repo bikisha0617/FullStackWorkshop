@@ -24,4 +24,17 @@
 	        0
 	    );
 	}
+
+	function getCourseImageUrl($imagePath) {
+	    if (empty($imagePath)) {
+	        return 'assets/course-placeholder.svg';
+	    }
+	    if (preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/', $imagePath)) {
+	        return 'uploads/' . $imagePath;
+	    }
+	    if (preg_match('#^assets/[a-zA-Z0-9_./-]+\.(jpg|jpeg|png|webp|gif)$#', $imagePath)) {
+	        return $imagePath;
+	    }
+	    return 'assets/course-placeholder.svg';
+	}
 ?>

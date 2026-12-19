@@ -256,6 +256,76 @@ form button:hover {
     background-color: #637545;
 }
 
+.searchForm {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 100%;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: #D1E8B7;
+    border-radius: 12px;
+}
+.searchForm input,.searchForm select {
+    flex: 1;
+    min-width: 180px;
+}
+.searchForm button {
+    background-color: #455230;
+    color: white;
+    padding: 0.8rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.searchForm button:hover {
+    background-color: #637545;
+}
+.searchForm a {
+    color: #455230;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+.pagination a {
+    display: inline-block;
+    padding: 0.7rem 1rem;
+    background-color: #F2F9E9;
+    color: #455230;
+    border: 1px solid #B7D894;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.pagination a:hover {
+    background-color: #B7D894;
+}
+.pagination a.currentPage {
+    background-color: #455230;
+    color: white;
+}
+
+.currentCourseImage {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 12px;
+}
+
+.formError {
+    color: red;
+    font-weight: bold;
+}
+
 @media (max-width: 1024px) {
     main {
         padding: 1.5rem;
@@ -335,5 +405,12 @@ form button:hover {
     }
     footer {
         padding: 1.5rem;
+    }
+    .searchForm {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .searchForm input,.searchForm select,.searchForm button {
+        width: 100%;
     }
 }

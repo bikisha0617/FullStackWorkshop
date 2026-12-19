@@ -7,7 +7,7 @@ if ($id === false || $id < 1) {
     exit;
 }
 $stmt = $pdo->prepare(
-    'SELECT CourseID, CourseName
+    'SELECT CourseID, CourseName, ImagePath
      FROM Courses
      WHERE CourseID = :id'
 );
@@ -27,6 +27,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         $stmt->execute(['id' => $id]);
+
+        if (!empty($course['ImagePath']) && preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/', $course['ImagePath'])) {
+            $path = __DIR__ . '/uploads/' . $course['ImagePath'];
+            if (is_file($path)) {
+                unlink($path);
+            }
+        }
 
         header('Location: index.php');
         exit;

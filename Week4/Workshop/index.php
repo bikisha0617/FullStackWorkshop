@@ -2,13 +2,75 @@
 require __DIR__ . '/connect.php';
 require_once __DIR__ . '/functions.php';
 
-$stmt = $pdo->prepare(
-    'SELECT CourseID, CourseName, Description, Level, DurationWeeks, ImagePath
-     FROM Courses
-     ORDER BY CourseID DESC'
+$search = trim($_GET['q'] ?? '');
+$filter = trim($_GET['filter'] ?? '');
+$page = max(1, (int) ($_GET['page'] ?? 1));
+$perPage = 10;
+
+if (!in_array($filter, ['', 'Level 4', 'Level 5'], true)) {
+    $filter = '';
+}
+
+$where = [];
+$params = [];
+
+if ($search !== '') {
+    $where[] = '(c.CourseName LIKE :searchName OR c.Description LIKE :searchDescription)';
+    $params['searchName'] = '%' . $search . '%';
+    $params['searchDescription'] = '%' . $search . '%';
+}
+
+if ($filter !== '') {
+    $where[] = 'c.Level = :filter';
+    $params['filter'] = $filter;
+}
+
+$whereSql = $where ? ' WHERE ' . implode(' AND ', $where) : '';
+$fromSql = ' FROM Courses c';
+
+$count = $pdo->prepare(
+    'SELECT COUNT(*)' . $fromSql . $whereSql
 );
+$count->execute($params);
+$totalRecords = (int) $count->fetchColumn();
+
+$totalPages = max(
+    1,
+    (int) ceil($totalRecords / $perPage)
+);
+$page = min($page, $totalPages);
+$offset = ($page - 1) * $perPage;
+
+$sql = 'SELECT
+            c.CourseID,
+            c.CourseName,
+            c.Description,
+            c.Level,
+            c.DurationWeeks,
+            c.ImagePath'
+        . $fromSql
+        . $whereSql
+        . ' ORDER BY c.CourseID DESC
+            LIMIT :limit OFFSET :offset';
+$stmt = $pdo->prepare($sql);
+
+foreach ($params as $key => $value) {
+    $stmt->bindValue(
+        ':' . $key,
+        $value,
+        PDO::PARAM_STR
+    );
+}
+
+$stmt->bindValue(':limit', $perPage, PDO::PARAM_INT);
+$stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 $courses = $stmt->fetchAll();
+
+$Level4Courses = getCoursesByLevel($courses, "Level 4");
+$Level5Courses = getCoursesByLevel($courses, "Level 5");
+$courseSummaries = getCourseSummaries($Level5Courses);
+$totalWeeks = getTotalWeeks($Level5Courses);
 
 $stmt = $pdo->prepare(
     'SELECT Resources.ResourceID,
@@ -18,21 +80,13 @@ $stmt = $pdo->prepare(
             Resources.ResourceURL,
             Resources.Description,
             Courses.CourseName
-    FROM Resources
-    INNER JOIN Courses
-    ON Resources.CourseID = Courses.CourseID
-    ORDER BY Resources.ResourceID ASC'
+     FROM Resources
+     INNER JOIN Courses
+     ON Resources.CourseID = Courses.CourseID
+     ORDER BY Resources.ResourceID ASC'
 );
-
 $stmt->execute();
 $resources = $stmt->fetchAll();
-
-$Level4Courses = getCoursesByLevel($courses,"Level 4");
-$Level5Courses = getCoursesByLevel($courses,"Level 5");
-
-$courseSummaries = getCourseSummaries($Level5Courses);
-
-$totalWeeks = getTotalWeeks($Level5Courses);
 ?>
 
 
@@ -59,16 +113,32 @@ $totalWeeks = getTotalWeeks($Level5Courses);
 	</header>
 
 	<main>
+		
 		<div class="pageLayout">
 			<div class="courseContent">
 				<section class="courseSection" id="browseCourses">
+					<h2>Browse Courses</h2>
+					<form method="get" action="index.php" class="searchForm">
+					    <input type="search" name="q" placeholder="Search courses" value="<?= htmlspecialchars($search) ?>">
+					    <select name="filter">
+					        <option value="">All Levels</option>
+					        <option value="Level 4" <?= $filter === 'Level 4' ? 'selected' : '' ?>>Level 4</option>
+					        <option value="Level 5" <?= $filter === 'Level 5' ? 'selected' : '' ?>>Level 5</option>
+					    </select>
+					    <button type="submit">Search</button>
+					    <a href="index.php">Reset</a>
+					</form>
+					<p>
+					    Showing <?= count($courses) ?>
+					    of <?= $totalRecords ?> courses.
+					</p>
 					<h2>Level 4 Courses</h2>
 					<div class="courseGrid">
 						<?php foreach ($Level4Courses as $course): ?>
 						  <article class="course">
 						    <h3><?= htmlspecialchars($course["CourseName"]) ?></h3>
 						    <p><?= htmlspecialchars($course["Description"]) ?></p>
-						    <img src="<?= htmlspecialchars($course["ImagePath"]) ?>" alt="<?= htmlspecialchars($course["CourseName"]) ?>">
+						    <img src="<?= htmlspecialchars(getCourseImageUrl($course['ImagePath'])) ?>" alt="<?= htmlspecialchars($course['CourseName']) ?>">
 						    <figcaption><?= htmlspecialchars($course["CourseName"]) ?></figcaption>
 						    <p><strong>Duration: </strong><?= formatDuration((int)$course['DurationWeeks']) ?></p>
                             <a href="edit.php?id=<?= (int)$course['CourseID'] ?>">Edit</a>
@@ -86,7 +156,7 @@ $totalWeeks = getTotalWeeks($Level5Courses);
 						  <article class="course">
 						    <h3><?= htmlspecialchars($course["CourseName"]) ?></h3>
 						    <p><?= htmlspecialchars($course["Description"]) ?></p>
-						    <img src="<?= htmlspecialchars($course["ImagePath"]) ?>" alt="<?= htmlspecialchars($course["CourseName"]) ?>">
+						    <img src="<?= htmlspecialchars(getCourseImageUrl($course['ImagePath'])) ?>" alt="<?= htmlspecialchars($course['CourseName']) ?>">
 						    <figcaption><?= htmlspecialchars($course["CourseName"]) ?></figcaption>
 						    <p><strong>Duration: </strong><?= formatDuration((int)$course['DurationWeeks']) ?></p>
                             <a href="edit.php?id=<?= (int)$course['CourseID'] ?>">Edit</a>
@@ -95,6 +165,27 @@ $totalWeeks = getTotalWeeks($Level5Courses);
 						<?php endforeach; ?>
 					</div>
 				</section>
+				<div class="pagination">
+				    <?php
+				    for ($i = 1; $i <= $totalPages; $i++) {
+				        $linkParams = [
+				            'page' => $i
+				        ];
+				        if ($search !== '') {
+				            $linkParams['q'] = $search;
+				        }
+				        if ($filter !== '') {
+				            $linkParams['filter'] = $filter;
+				        }
+				        $url = 'index.php?' . http_build_query($linkParams);
+				        echo '<a href="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '"';
+				        if ($i === $page) {
+				            echo ' class="currentPage" aria-current="page"';
+				        }
+				        echo '>' . $i . '</a> ';
+				    }
+				    ?>
+				</div>
 			</div>
 
 			<aside id="courseSummary">
